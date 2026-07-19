@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Thoughtful movie recommendations for business and technology topics." />
+  <title>Screenwise — Learn Through Film</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #0b0d12;
+      --surface: #12151d;
+      --surface-2: #191d27;
+      --line: rgba(255,255,255,.09);
+      --text: #f5f7fb;
+      --muted: #a6adbc;
+      --accent: #adff54;
+      --accent-ink: #152100;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Manrope, system-ui, sans-serif;
+      background: radial-gradient(circle at 83% -10%, #263147 0, transparent 32rem), var(--bg);
+    }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 0; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.7px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px;
+      color: var(--accent-ink); background: var(--accent); font-size: 15px;
+    }
+    .eyebrow { font: 500 11px/1 'DM Mono', monospace; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; }
+    main { padding: 72px 0 52px; }
+    .intro { max-width: 790px; }
+    h1 { margin: 14px 0 18px; font-size: clamp(2.5rem, 6vw, 5.2rem); line-height: .98; letter-spacing: -.065em; }
+    .accent { color: var(--accent); }
+    .lead { max-width: 610px; margin: 0; color: var(--muted); font-size: 1.05rem; line-height: 1.75; }
+    .picker {
+      display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 14px;
+      margin: 46px 0 40px; max-width: 710px; border: 1px solid var(--line); border-radius: 16px;
+      background: rgba(18,21,29,.82); box-shadow: 0 16px 45px rgba(0,0,0,.18);
+    }
+    select, button { border: 0; border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; }
+    select { min-width: 0; padding: 0 15px; color: var(--text); background: var(--surface-2); outline: 1px solid transparent; }
+    select:focus { outline-color: var(--accent); }
+    button { padding: 15px 20px; color: var(--accent-ink); background: var(--accent); transition: transform .18s ease, filter .18s ease; }
+    button:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .results-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    h2 { margin: 0; font-size: 1.2rem; letter-spacing: -.035em; }
+    #resultCount { color: var(--muted); font: 12px 'DM Mono', monospace; }
+    .movie-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .movie-card {
+      min-height: 205px; padding: 23px; border: 1px solid var(--line); border-radius: 14px;
+      background: linear-gradient(145deg, rgba(28,32,43,.95), rgba(17,20,28,.95));
+      animation: appear .38s both; transition: border-color .2s ease, transform .2s ease;
+    }
+    .movie-card:hover { transform: translateY(-4px); border-color: rgba(173,255,84,.45); }
+    .tag { display: inline-block; padding: 6px 9px; border-radius: 6px; color: var(--accent); background: rgba(173,255,84,.1); font: 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .06em; }
+    h3 { margin: 25px 0 10px; font-size: 1.2rem; letter-spacing: -.04em; }
+    .lesson { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.6; }
+    .empty { grid-column: 1 / -1; padding: 35px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); text-align: center; }
+    footer { padding: 28px 0 38px; color: #727989; font-size: .8rem; }
+    @keyframes appear { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 720px) { .movie-grid { grid-template-columns: 1fr; } main { padding-top: 52px; } }
+    @media (max-width: 480px) { .shell { width: min(100% - 28px, 1120px); } header { padding: 20px 0; } .picker { grid-template-columns: 1fr; } select { height: 50px; } button { padding: 15px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark">S</span> Screenwise</div>
+      <span class="eyebrow">Film as a field guide</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <span class="eyebrow">Curated learning, one story at a time</span>
+        <h1 id="page-title">Watch smarter.<br><span class="accent">Think wider.</span></h1>
+        <p class="lead">Find films that make big business and technology ideas memorable—from market bubbles to the messy work of building something new.</p>
+      </section>
+
+      <section class="picker" aria-label="Choose a learning topic">
+        <select id="topicSelect" aria-label="Select a topic">
+          <option value="All Topics">Explore all topics</option>
+          <option value="Corporate Finance">Corporate Finance</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Automation / Tech">Automation / Tech</option>
+          <option value="Startups">Startups</option>
+        </select>
+        <button id="recommendButton" type="button">Get recommendations</button>
+      </section>
+
+      <section aria-live="polite" aria-labelledby="results-title">
+        <div class="results-head">
+          <h2 id="results-title">Featured recommendations</h2>
+          <span id="resultCount"></span>
+        </div>
+        <div class="movie-grid" id="movieGrid"></div>
+      </section>
+    </main>
+
+    <footer>Pick a lens, press play, and take notes.</footer>
+  </div>
+
+  <script>
+    const movies = [
+      { title: 'The Big Short', topic: 'Corporate Finance', lesson: 'A sharp lesson in how incentives, opaque products, and groupthink can turn a housing boom into a systemic crisis.' },
+      { title: 'Margin Call', topic: 'Corporate Finance', lesson: 'Shows how leaders make high-stakes ethical and financial decisions when risk models expose a looming collapse.' },
+      { title: 'Inside Job', topic: 'Corporate Finance', lesson: 'Explains how deregulation, conflicts of interest, and leverage helped create the 2008 financial crisis.' },
+      { title: 'The Ascent of Money', topic: 'Corporate Finance', lesson: 'Traces the evolution of money and credit, making the systems behind modern finance easier to understand.' },
+      { title: 'The Founder', topic: 'Marketing', lesson: 'Demonstrates the power of operational consistency, franchising, and brand control in scaling a consumer business.' },
+      { title: 'The Greatest Movie Ever Sold', topic: 'Marketing', lesson: 'A playful, revealing look at product placement and the economics of sponsorship-driven media.' },
+      { title: 'Thank You for Smoking', topic: 'Marketing', lesson: 'Explores how framing, messaging, and persuasion can influence public opinion—even for difficult products.' },
+      { title: 'Art & Copy', topic: 'Marketing', lesson: 'Celebrates the strategic creativity behind iconic campaigns and why memorable ideas change behavior.' },
+      { title: 'The Social Network', topic: 'Automation / Tech', lesson: 'Reveals how product speed, technical execution, and platform effects can reshape social connection at scale.' },
+      { title: 'AlphaGo', topic: 'Automation / Tech', lesson: 'Makes machine learning tangible through the story of an AI system mastering one of humanity’s most complex games.' },
+      { title: 'Coded Bias', topic: 'Automation / Tech', lesson: 'Examines how automated systems can reproduce bias, underscoring the need for accountable technology design.' },
+      { title: 'The Imitation Game', topic: 'Automation / Tech', lesson: 'Highlights the foundations of computation and the persistence needed to solve problems others consider impossible.' },
+      { title: 'Steve Jobs', topic: 'Startups', lesson: 'Illustrates the tension between uncompromising product vision, teamwork, and the human cost of leadership.' },
+      { title: 'Startup.com', topic: 'Startups', lesson: 'An intimate cautionary tale about co-founder dynamics, runaway spending, and the dot-com boom.' },
+      { title: 'Pirates of Silicon Valley', topic: 'Startups', lesson: 'Captures the rivalry, ambition, and strategic maneuvering that shaped the personal computing revolution.' }
+    ];
+
+    const select = document.getElementById('topicSelect');
+    const button = document.getElementById('recommendButton');
+    const grid = document.getElementById('movieGrid');
+    const count = document.getElementById('resultCount');
+    const heading = document.getElementById('results-title');
+
+    function renderRecommendations() {
+      const selectedTopic = select.value;
+      const recommendations = selectedTopic === 'All Topics'
+        ? movies
+        : movies.filter(movie => movie.topic === selectedTopic);
+
+      heading.textContent = selectedTopic === 'All Topics' ? 'Featured recommendations' : selectedTopic + ' picks';
+      count.textContent = recommendations.length + (recommendations.length === 1 ? ' film' : ' films');
+      grid.innerHTML = recommendations.length
+        ? recommendations.map((movie, index) => `
+            <article class="movie-card" style="animation-delay:${index * 45}ms">
+              <span class="tag">${movie.topic}</span>
+              <h3>${movie.title}</h3>
+              <p class="lesson">${movie.lesson}</p>
+            </article>`).join('')
+        : '<p class="empty">No recommendations found for this topic yet.</p>';
+    }
+
+    button.addEventListener('click', renderRecommendations);
+    select.addEventListener('change', renderRecommendations);
+    renderRecommendations();
+  </script>
+</body>
+</html>
